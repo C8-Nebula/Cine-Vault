@@ -123,19 +123,16 @@
 
 document.addEventListener('DOMContentLoaded', async () => {
     const peliculas = await getAllMovies()
-    console.log(peliculas)
+    // console.log(peliculas)
     renderMovies(peliculas)
 })
 
 function renderMovies(peliculas) {
     const moviesList = document.getElementById("lista-peliculas")
+
+    if (peliculas.length === 0) return
+
     moviesList.innerHTML = ''
-
-    if (peliculas.length == 0) {
-        moviesList.innerHTML = '<h3 class="text-danger"> No Hay Películas Registradas.</h3>'
-        return
-    }
-
     peliculas.forEach(pelicula => {
         let card = `<div class="col">
                         <article class="card border-0 rounded-3 overflow-hidden h-100 p-0">
