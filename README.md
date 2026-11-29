@@ -12,6 +12,8 @@ Catálogo y panel de administración de películas conectado a una API local con
 - HTML5, CSS y JavaScript (`Fetch API`)
 - Bootstrap 
 - JSON Server (`http://localhost:3000/peliculas`)
+- npx json-server db.json --port 3000
+- pages solo fronted
 
 ## Estructura
 
