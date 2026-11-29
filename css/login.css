@@ -1,0 +1,87 @@
+
+:root {
+    --primary: #E50914;    
+    --secondary: #2E5BFF;  
+    --tertiary: #F59E0B;   
+    --neutral: #0A0D14;   
+    --tarjeta: #1A1D26;    
+    --campo: #0F1219;       
+    --suave: #9CA3AF;       
+}
+
+
+body {
+    background-color: var(--neutral);
+    background-image: radial-gradient(ellipse at top, rgba(229, 9, 20, 0.25), transparent 60%);
+    background-attachment: fixed;
+    color: white;
+}
+
+
+.tarjeta {
+    background-color: var(--tarjeta);
+    color: white;
+    border: none;
+    border-top: 3px solid var(--primary);
+}
+
+/* ===== 4. COLORES DE TEXTO ===== */
+.texto-rojo { color: var(--primary); }
+.texto-azul { color: var(--secondary); }
+.texto-naranja { color: var(--tertiary); }
+.texto-suave { color: var(--suave); }
+
+/* ===== 5. LOGO ===== */
+.logo-icono {
+    background-color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 10px;
+}
+
+/* ===== 6. SELLO "SISTEMA SEGURO" ===== */
+.sello {
+    background-color: var(--tarjeta);
+    color: var(--suave);
+}
+
+/* ===== 7. CUADRO DEMO ===== */
+.demo {
+    background-color: var(--campo);
+}
+
+.etiqueta-demo {
+    background-color: var(--tertiary);
+    color: var(--neutral);
+}
+
+/* ===== 8. CAMPOS DEL FORMULARIO ===== */
+.campo {
+    background-color: var(--campo);
+    color: white;
+    border-color: #2A2E3A;
+}
+
+.campo::placeholder {
+    color: var(--suave);
+}
+
+/* ===== 9. BOTONES ===== */
+.btn-rojo {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-rojo:hover {
+    background-color: #B20710;
+    color: white;
+}
+
+.btn-secundario {
+    background-color: #2A2E3A;
+    color: white;
+}
+
+.btn-secundario:hover {
+    background-color: #353A48;
+    color: white;
+}
