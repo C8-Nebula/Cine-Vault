@@ -135,7 +135,7 @@ function renderMovies(peliculas) {
     moviesList.innerHTML = ''
     peliculas.forEach(pelicula => {
         let card = `<div class="col">
-                        <article class="card border-0 rounded-3 overflow-hidden h-100 p-0">
+                        <article class="card border-0 rounded-3 overflow-hidden h-100 p-0 peli">
 
                             <div class="position-relative">
                                 <img src="${pelicula.imagen}"
