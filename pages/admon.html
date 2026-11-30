@@ -1,30 +1,206 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Admin</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="../css/admin.css">
-  </head>
-  <body>
-    <div class="dashboard">
-         <aside>
-            <button class="btn btn-danger">Agregar</button>
-            <button class="btn btn-danger d-flex flex-column gap-3">Editar</button>
-        </aside>
-        <div class="contenido">
-            <header>
-                <nav>
-                    <button class="btn">Vista pública</button>
-                    <button class="btn">Admin</button>
-                </nav>
-            </header>
-        </div>
-    </div>
-    
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineVault - Gestión y Búsqueda de Películas</title>
 
-   
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-  </body>
+  <!-- Bootstrap 5 & Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <!-- Estilos propios de CineVault -->
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <main class="container-fluid p-3 p-md-4">
+    <!-- Encabezado y botón principal de creación (POST) -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+      <div>
+        <h1 class="h3 fw-bold text-white mb-1">Gestión de Películas</h1>
+        <p class="text-muted small mb-0">
+          Busca, filtra y administra los registros del catálogo.
+        </p>
+      </div>
+
+      <button
+        id="btn-nueva-pelicula"
+        type="button"
+        class="btn btn-primary cv-shadow-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#modal-pelicula"
+      >
+        <i class="bi bi-plus-circle me-1"></i> + Añadir película
+      </button>
+    </div>
+
+    <!-- Controles de búsqueda, filtros y ordenamiento -->
+    <section aria-label="Controles de búsqueda y filtros" class="card cv-shadow p-3 mb-3">
+      <div class="row g-2 align-items-end">
+        <div class="col-12 col-lg-4">
+          <label for="buscador" class="form-label small text-muted mb-1">Buscar</label>
+          <input
+            id="buscador"
+            type="search"
+            class="form-control"
+            placeholder="Buscar por título, director o código DCP..."
+          />
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <label for="filtro-estado" class="form-label small text-muted mb-1">Estado</label>
+          <select id="filtro-estado" class="form-select">
+            <option value="">Todos los estados</option>
+            <option value="publicada">Publicada</option>
+            <option value="borrador">Borrador</option>
+          </select>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <label for="filtro-genero" class="form-label small text-muted mb-1">Género</label>
+          <select id="filtro-genero" class="form-select">
+            <option value="">Todos los géneros</option>
+          </select>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <label for="ordenar-por" class="form-label small text-muted mb-1">Ordenar por</label>
+          <select id="ordenar-por" class="form-select">
+            <option value="reciente">Más recientes</option>
+            <option value="titulo-asc">Título (A-Z)</option>
+            <option value="titulo-desc">Título (Z-A)</option>
+            <option value="calificacion-desc">Mayor calificación</option>
+          </select>
+        </div>
+
+        <div class="col-6 col-md-12 col-lg-2">
+          <button id="btn-limpiar-filtros" type="button" class="btn btn-secondary w-100">
+            Limpiar filtros
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contador y mensajes de estado (validación / POST / PUT / DELETE) -->
+    <section aria-label="Estado y resultados" class="mb-3">
+      <p id="contador-resultados" class="text-muted small mb-2">Mostrando 0 de 0 películas</p>
+      <div id="mensaje-estado" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Lista / tabla de películas (con botones de Editar [PUT] y Eliminar [DELETE] por fila desde JS) -->
+    <section aria-label="Listado de películas" class="card cv-shadow overflow-hidden mb-3">
+      <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th><input id="seleccionar-todas" class="form-check-input" type="checkbox" aria-label="Seleccionar todas" /></th>
+              <th>Título y Año</th>
+              <th>Género(s)</th>
+              <th>Director</th>
+              <th>Calificación</th>
+              <th>Estado</th>
+              <th class="text-end">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="lista-peliculas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Paginación -->
+    <section aria-label="Paginación" class="d-flex align-items-center justify-content-between">
+      <button id="btn-pagina-anterior" type="button" class="btn btn-secondary btn-sm">Anterior</button>
+      <span id="info-pagina" class="text-muted small">Página 1 de 1</span>
+      <button id="btn-pagina-siguiente" type="button" class="btn btn-secondary btn-sm">Siguiente</button>
+    </section>
+  </main>
+
+  <!-- Modal para Crear (POST) y Editar (PUT) película -->
+  <div
+    class="modal fade"
+    id="modal-pelicula"
+    tabindex="-1"
+    aria-labelledby="modal-pelicula-titulo"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content cv-surface border">
+        <div class="modal-header border-secondary-subtle">
+          <h2 class="modal-title h5 text-white" id="modal-pelicula-titulo">Añadir película</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <form id="form-pelicula" novalidate>
+          <div class="modal-body">
+            <input type="hidden" id="pelicula-id" />
+
+            <div class="row g-3">
+              <div class="col-12 col-md-8">
+                <label for="input-titulo" class="form-label">Título *</label>
+                <input type="text" id="input-titulo" class="form-control" required />
+              </div>
+
+              <div class="col-12 col-md-4">
+                <label for="input-anio" class="form-label">Año *</label>
+                <input type="number" id="input-anio" class="form-control" min="1888" max="2035" required />
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="input-director" class="form-label">Director *</label>
+                <input type="text" id="input-director" class="form-control" required />
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="input-genero" class="form-label">Género(s) *</label>
+                <input type="text" id="input-genero" class="form-control" placeholder="Ej. Drama, Acción" required />
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="input-calificacion" class="form-label">Calificación (0 - 10) *</label>
+                <input type="number" id="input-calificacion" class="form-control" step="0.1" min="0" max="10" required />
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="input-estado" class="form-label">Estado *</label>
+                <select id="input-estado" class="form-select" required>
+                  <option value="publicada">Publicada</option>
+                  <option value="borrador">Borrador</option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <label for="input-descripcion" class="form-label">Descripción *</label>
+                <textarea id="input-descripcion" class="form-control" rows="3" required></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer border-secondary-subtle">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" id="btn-guardar-pelicula" class="btn btn-primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Script de búsqueda, lista y CRUD en JS -->
+  <script type="module" src="../js/admon.js"></script>
+</body>
 </html>
+
