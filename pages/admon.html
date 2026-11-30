@@ -1,136 +1,207 @@
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CineVault - Gestión y Búsqueda de Películas</title>
 
   <!-- Bootstrap 5 & Bootstrap Icons -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-    crossorigin="anonymous"
-  />
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-  />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
   <!-- Estilos propios de CineVault -->
   <link rel="stylesheet" href="../css/style.css" />
 </head>
+
 <body>
-  <main class="container-fluid p-3 p-md-4">
-    <!-- Encabezado y botón principal de creación (POST) -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
-      <div>
-        <h1 class="h3 fw-bold text-white mb-1">Gestión de Películas</h1>
-        <p class="text-muted small mb-0">
-          Busca, filtra y administra los registros del catálogo.
-        </p>
-      </div>
+  <div class="d-flex flex-column flex-md-row min-vh-100">
 
-      <button
-        id="btn-nueva-pelicula"
-        type="button"
-        class="btn btn-primary cv-shadow-primary"
-        data-bs-toggle="modal"
-        data-bs-target="#modal-pelicula"
-      >
-        <i class="bi bi-plus-circle me-1"></i> + Añadir película
-      </button>
+    <aside class="col-12 col-md-3 col-xl-2 d-flex flex-column gap-4 p-3 cv-surface border-end">
+      <a href="../index.html" class="d-flex align-items-center gap-2 text-white text-decoration-none">
+        <i class="bi bi-film fs-3 cv-text-accent"></i>
+        <span class="fw-bold">CineVault<small class="d-block text-muted fw-normal">STUDIO CORE</small></span>
+      </a>
+      <nav class="d-flex flex-column gap-2" aria-label="Administración">
+        <span class="small text-muted mb-1">ADMINISTRACIÓN</span>
+        <a href="admon.html" class="btn btn-secondary text-start" aria-current="page">
+          <i class="bi bi-collection-play me-2"></i>Películas registradas
+        </a>
+        <button id="btn-nueva-pelicula" type="button" class="btn btn-primary text-start" data-bs-toggle="modal" data-bs-target="#modal-pelicula">
+          <i class="bi bi-plus-circle me-2"></i>Añadir película
+        </button>
+        <button id="btn-editar-aside" type="button" class="btn btn-secondary text-start">
+          <i class="bi bi-pencil-square me-2"></i>Editar película
+        </button>
+        <button id="btn-eliminar-aside" type="button" class="btn btn-secondary text-start">
+          <i class="bi bi-trash me-2"></i>Eliminar película
+        </button>
+        <p class="small text-muted mb-0 mt-2">Selecciona una película de la tabla para editarla o eliminarla.</p>
+      </nav>
+    </aside>
+
+    <div class="flex-grow-1 overflow-hidden">
+      <header class="p-3">
+        <nav class="d-flex justify-content-end gap-3">
+          <button class="btn">Vista pública</button>
+          <button class="btn">Admin</button>
+        </nav>
+      </header>
+      <main class="container-fluid p-3 p-md-4">
+        <!-- Encabezado y botón principal de creación (POST) -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold text-white mb-1">Gestión de Películas</h1>
+            <p class="text-muted small mb-0">
+              Busca, filtra y administra los registros del catálogo.
+            </p>
+          </div>
+
+          
+        </div>
+
+        <section class="mb-4" aria-label="Estadísticas del catálogo">
+          <div class="row g-3">
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="card border-0 h-100 cv-shadow">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between gap-2 mb-3">
+                    <h2 class="small text-muted mb-0">TOTAL PELÍCULAS</h2>
+                    <i class="bi bi-collection-play cv-text-accent" aria-hidden="true"></i>
+                  </div>
+                  <p id="estadistica-total" class="h2 fw-bold mb-2">—</p>
+                  <span class="small text-muted">Películas registradas</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="card border-0 h-100 cv-shadow">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between gap-2 mb-3">
+                    <h2 class="small text-muted mb-0">GÉNEROS REGISTRADOS</h2>
+                    <i class="bi bi-diagram-3 cv-text-accent" aria-hidden="true"></i>
+                  </div>
+                  <p id="estadistica-generos" class="h2 fw-bold mb-2">—</p>
+                  <span class="small text-muted">Géneros del catálogo</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="card border-0 h-100 cv-shadow">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between gap-2 mb-3">
+                    <h2 class="small text-muted mb-0">CALIFICACIÓN PROMEDIO</h2>
+                    <i class="bi bi-star text-warning" aria-hidden="true"></i>
+                  </div>
+                  <p class="mb-2"><span id="estadistica-promedio" class="h2 fw-bold">—</span><span class="small text-muted"> / 10</span></p>
+                  <span class="small text-muted">Promedio del catálogo</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="card border-0 h-100 cv-shadow">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between gap-2 mb-3">
+                    <h2 class="small text-muted mb-0">DISTRIBUCIÓN CATÁLOGO</h2>
+                    <i class="bi bi-pie-chart cv-text-accent" aria-hidden="true"></i>
+                  </div>
+                  <div class="d-flex flex-wrap gap-3 mb-2">
+                    <div><span id="estadistica-publicadas" class="h5 text-success d-block mb-1">—</span><span class="small text-muted">Publicadas</span></div>
+                    <div><span id="estadistica-borradores" class="h5 text-warning d-block mb-1">—</span><span class="small text-muted">Borradores</span></div>
+                    <div><span id="estadistica-sinEstado" class="h5 d-block mb-1">—</span><span class="small text-muted">Sin estado</span></div>
+                  </div>
+                  <span class="small text-muted"><span id="estadistica-porcentaje">—</span>% del catálogo publicado</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p id="estado-tarjetas" class="small text-muted mt-2 mb-0" role="status">Cargando estadísticas...</p>
+        </section>
+
+
+        <!-- Controles de búsqueda, filtros y ordenamiento -->
+        <section aria-label="Controles de búsqueda y filtros" class="card cv-shadow p-3 mb-3">
+          <div class="row g-2 align-items-end">
+            <div class="col-12 col-lg-4">
+              <label for="buscador" class="form-label small text-muted mb-1">Buscar</label>
+              <input id="buscador" type="search" class="form-control"
+                placeholder="Buscar por título, director o código DCP..." />
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+              <label for="filtro-estado" class="form-label small text-muted mb-1">Estado</label>
+              <select id="filtro-estado" class="form-select">
+                <option value="">Todos los estados</option>
+                <option value="publicada">Publicada</option>
+                <option value="borrador">Borrador</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+              <label for="filtro-genero" class="form-label small text-muted mb-1">Género</label>
+              <select id="filtro-genero" class="form-select">
+                <option value="">Todos los géneros</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+              <label for="ordenar-por" class="form-label small text-muted mb-1">Ordenar por</label>
+              <select id="ordenar-por" class="form-select">
+                <option value="reciente">Más recientes</option>
+                <option value="titulo-asc">Título (A-Z)</option>
+                <option value="titulo-desc">Título (Z-A)</option>
+                <option value="calificacion-desc">Mayor calificación</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-12 col-lg-2">
+              <button id="btn-limpiar-filtros" type="button" class="btn btn-secondary w-100">
+                Limpiar filtros
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contador y mensajes de estado (validación / POST / PUT / DELETE) -->
+        <section aria-label="Estado y resultados" class="mb-3">
+          <p id="contador-resultados" class="text-muted small mb-2">Mostrando 0 de 0 películas</p>
+          <div id="mensaje-estado" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Lista / tabla de películas (con botones de Editar [PUT] y Eliminar [DELETE] por fila desde JS) -->
+        <section aria-label="Listado de películas" class="card cv-shadow overflow-hidden mb-3">
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th><input id="seleccionar-todas" class="form-check-input" type="checkbox"
+                      aria-label="Seleccionar todas" /></th>
+                  <th>Título y Año</th>
+                  <th>Género(s)</th>
+                  <th>Director</th>
+                  <th>Calificación</th>
+                  <th>Estado</th>
+                  <th class="text-end">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="lista-peliculas"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Paginación -->
+        <section aria-label="Paginación" class="d-flex align-items-center justify-content-between">
+          <button id="btn-pagina-anterior" type="button" class="btn btn-secondary btn-sm">Anterior</button>
+          <span id="info-pagina" class="text-muted small">Página 1 de 1</span>
+          <button id="btn-pagina-siguiente" type="button" class="btn btn-secondary btn-sm">Siguiente</button>
+        </section>
+      </main>
     </div>
-
-    <!-- Controles de búsqueda, filtros y ordenamiento -->
-    <section aria-label="Controles de búsqueda y filtros" class="card cv-shadow p-3 mb-3">
-      <div class="row g-2 align-items-end">
-        <div class="col-12 col-lg-4">
-          <label for="buscador" class="form-label small text-muted mb-1">Buscar</label>
-          <input
-            id="buscador"
-            type="search"
-            class="form-control"
-            placeholder="Buscar por título, director o código DCP..."
-          />
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-2">
-          <label for="filtro-estado" class="form-label small text-muted mb-1">Estado</label>
-          <select id="filtro-estado" class="form-select">
-            <option value="">Todos los estados</option>
-            <option value="publicada">Publicada</option>
-            <option value="borrador">Borrador</option>
-          </select>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-2">
-          <label for="filtro-genero" class="form-label small text-muted mb-1">Género</label>
-          <select id="filtro-genero" class="form-select">
-            <option value="">Todos los géneros</option>
-          </select>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-2">
-          <label for="ordenar-por" class="form-label small text-muted mb-1">Ordenar por</label>
-          <select id="ordenar-por" class="form-select">
-            <option value="reciente">Más recientes</option>
-            <option value="titulo-asc">Título (A-Z)</option>
-            <option value="titulo-desc">Título (Z-A)</option>
-            <option value="calificacion-desc">Mayor calificación</option>
-          </select>
-        </div>
-
-        <div class="col-6 col-md-12 col-lg-2">
-          <button id="btn-limpiar-filtros" type="button" class="btn btn-secondary w-100">
-            Limpiar filtros
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contador y mensajes de estado (validación / POST / PUT / DELETE) -->
-    <section aria-label="Estado y resultados" class="mb-3">
-      <p id="contador-resultados" class="text-muted small mb-2">Mostrando 0 de 0 películas</p>
-      <div id="mensaje-estado" role="status" aria-live="polite"></div>
-    </section>
-
-    <!-- Lista / tabla de películas (con botones de Editar [PUT] y Eliminar [DELETE] por fila desde JS) -->
-    <section aria-label="Listado de películas" class="card cv-shadow overflow-hidden mb-3">
-      <div class="table-responsive">
-        <table class="table table-dark table-hover align-middle mb-0">
-          <thead>
-            <tr>
-              <th><input id="seleccionar-todas" class="form-check-input" type="checkbox" aria-label="Seleccionar todas" /></th>
-              <th>Título y Año</th>
-              <th>Género(s)</th>
-              <th>Director</th>
-              <th>Calificación</th>
-              <th>Estado</th>
-              <th class="text-end">Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="lista-peliculas"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Paginación -->
-    <section aria-label="Paginación" class="d-flex align-items-center justify-content-between">
-      <button id="btn-pagina-anterior" type="button" class="btn btn-secondary btn-sm">Anterior</button>
-      <span id="info-pagina" class="text-muted small">Página 1 de 1</span>
-      <button id="btn-pagina-siguiente" type="button" class="btn btn-secondary btn-sm">Siguiente</button>
-    </section>
-  </main>
+  </div>
 
   <!-- Modal para Crear (POST) y Editar (PUT) película -->
-  <div
-    class="modal fade"
-    id="modal-pelicula"
-    tabindex="-1"
-    aria-labelledby="modal-pelicula-titulo"
-    aria-hidden="true"
-  >
+  <div class="modal fade" id="modal-pelicula" tabindex="-1" aria-labelledby="modal-pelicula-titulo" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content cv-surface border">
         <div class="modal-header border-secondary-subtle">
@@ -165,7 +236,8 @@
 
               <div class="col-12 col-md-6">
                 <label for="input-calificacion" class="form-label">Calificación (0 - 10) *</label>
-                <input type="number" id="input-calificacion" class="form-control" step="0.1" min="0" max="10" required />
+                <input type="number" id="input-calificacion" class="form-control" step="0.1" min="0" max="10"
+                  required />
               </div>
 
               <div class="col-12 col-md-6">
@@ -193,14 +265,14 @@
   </div>
 
   <!-- Bootstrap JS Bundle -->
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"
-  ></script>
+    crossorigin="anonymous"></script>
 
   <!-- Script de búsqueda, lista y CRUD en JS -->
   <script type="module" src="../js/admon.js"></script>
+  <script src="../js/aside.js"></script>
+  <script src="../js/tarjetas.js"></script>
 </body>
-</html>
 
+</html>
