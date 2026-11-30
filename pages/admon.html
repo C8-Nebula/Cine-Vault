@@ -1,115 +1,30 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CineVault</title>
-</head>
-<body>
-  <header>
-    <div>
-      <strong>CineVault</strong>
-      <span>Panel de Gestión de Películas</span>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="../css/admin.css">
+  </head>
+  <body>
+    <div class="dashboard">
+         <aside>
+            <button class="btn btn-danger">Agregar</button>
+            <button class="btn btn-danger d-flex flex-column gap-3">Editar</button>
+        </aside>
+        <div class="contenido">
+            <header>
+                <nav>
+                    <button class="btn">Vista pública</button>
+                    <button class="btn">Admin</button>
+                </nav>
+            </header>
+        </div>
     </div>
+    
 
-    <nav aria-label="Navegación principal">
-      <button id="btn-vista-publica" type="button">Vista Pública</button>
-      <button id="btn-recargar-api" type="button">Recargar desde API</button>
-      <button id="btn-cerrar-sesion" type="button">Cerrar sesión</button>
-    </nav>
-  </header>
-
-  <main>
-    <section aria-label="Resumen del catálogo">
-      <div>
-        <span>Total películas</span>
-        <strong id="total">0</strong>
-      </div>
-      <div>
-        <span>Géneros Registrados</span>
-        <strong id="stat-generos">0</strong>
-      </div>
-      <div>
-        <span>Calificación Promedio</span>
-        <strong id="stat-calificacion">0</strong>
-      </div>
-      <div>
-        <span>Distribución Catalogo</span>
-        <strong id="Catalogo">0</strong>
-      </div>
-    </section>
-
-    <section aria-label="Controles de búsqueda y filtros">
-      <div>
-        <label for="buscador">Buscar</label>
-        <input
-          id="buscador"
-          type="search"
-          placeholder="Buscar por título, director o código DCP..."
-        />
-      </div>
-
-      <div>
-        <label for="filtro-estado">Estado</label>
-        <select id="filtro-estado">
-          <option value="">Todos los estados</option>
-          <option value="publicada">Publicada</option>
-          <option value="borrador">Borrador</option>
-        </select>
-      </div>
-
-      <div>
-        <label for="filtro-genero">Género</label>
-        <select id="filtro-genero">
-          <option value="">Todos los géneros</option>
-        </select>
-      </div>
-
-      <div>
-        <label for="ordenar-por">Ordenar por</label>
-        <select id="ordenar-por">
-          <option value="reciente">Más recientes</option>
-          <option value="titulo-asc">Título (A-Z)</option>
-          <option value="titulo-desc">Título (Z-A)</option>
-          <option value="calificacion-desc">Mayor calificación</option>
-        </select>
-      </div>
-
-      <div>
-        <button id="btn-limpiar-filtros" type="button">Limpiar filtros</button>
-        <button id="btn-nueva-pelicula" type="button">+ Añadir película</button>
-      </div>
-    </section>
-
-    <section aria-label="Estado y resultados">
-      <p id="contador-resultados">Mostrando 0 de 0 películas</p>
-      <div id="mensaje-estado" role="status" aria-live="polite"></div>
-    </section>
-
-    <section aria-label="Listado de películas">
-      <table>
-        <thead>
-          <tr>
-            <th><input id="seleccionar-todas" type="checkbox" aria-label="Seleccionar todas" /></th>
-            <th>Título y Año</th>
-            <th>Género(s)</th>
-            <th>Director</th>
-            <th>Calificación</th>
-            <th>Estado</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody id="lista-peliculas"></tbody>
-      </table>
-    </section>
-
-    <section aria-label="Paginación">
-      <button id="btn-pagina-anterior" type="button">Anterior</button>
-      <span id="info-pagina">Página 1 de 1</span>
-      <button id="btn-pagina-siguiente" type="button">Siguiente</button>
-    </section>
-  </main>
-
-  <script type="module" src="./app.js"></script>
-</body>
+   
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  </body>
 </html>
