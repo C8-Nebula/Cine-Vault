@@ -32,7 +32,7 @@ document.getElementById("formLogin").addEventListener("submit", function (event)
         // 3. Guardar en el localStorage que ya inició sesión
         localStorage.setItem("usuarioActivo", correo);
         // 4. Ir a la página de inicio
-        window.location.href = "../index.html";
+        window.location.href = "admon.html";
     } else {
         // Datos incorrectos: no lo deja ingresar
         mensaje.textContent = "Correo o clave incorrectos. Inténtalo nuevamente.";
