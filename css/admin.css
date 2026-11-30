@@ -1,0 +1,30 @@
+@import url(style.css);
+
+header nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+   
+}
+button{
+    padding: 1%;
+    margin: 1%;
+}
+aside{
+    background-color: var(--cv-surface)
+}
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+aside {
+    width: 230px;
+    flex-shrink: 0;
+}
+
+.contenido {
+    flex: 1;
+    min-width: 0;
+}
